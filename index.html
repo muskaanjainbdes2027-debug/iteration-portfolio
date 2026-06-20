@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Iteration — Muskaan Jain · Design Portfolio</title>
+<meta name="description" content="Iteration — the design portfolio of Muskaan Jain, product design student." />
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* page-specific tweaks */
+  .logo-hotspot{ position:absolute; left:2.196%; top:0.109%; width:30.747%; height:1.454%; cursor: default; }
+  .nav-hotspot{ position:absolute; top:0.391%; height:0.868%; }
+  #nav-about{ left:65.373%; width:7.613%; }
+  #nav-projects{ left:75.622%; width:9.517%; }
+  #nav-contact{ left:87.335%; width:8.785%; }
+
+  .nav-hotspot{ cursor:pointer; border-radius:6px; }
+  .nav-hotspot:hover{ background: rgba(196,69,107,0.10); }
+
+  #hotspot-skills{ left:20.498%; top:50.564%; width:32.577%; height:15.951%; }
+  #hotspot-folder1{ left:6.442%; top:69.553%; width:14.275%; height:4.622%; }
+  #hotspot-folder2{ left:29.136%; top:69.401%; width:13.177%; height:4.774%; }
+  #hotspot-folder3{ left:51.464%; top:69.705%; width:13.836%; height:4.470%; }
+  #hotspot-folder4{ left:19.619%; top:77.300%; width:13.470%; height:3.385%; }
+  #hotspot-folder5{ left:43.411%; top:77.431%; width:12.811%; height:3.255%; }
+
+  /* the floating intro tag for first-time feel */
+  .intro-tag{
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 9997;
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: #7a1f1f;
+    background: #fff8ee;
+    border: 1px solid rgba(122,31,31,.2);
+    padding: 6px 14px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.12);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s ease .9s, transform .5s ease .9s;
+    pointer-events: none;
+  }
+  .intro-tag.show{ opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+  <main class="page-art" id="art-wrap">
+    <div class="img-skeleton" aria-hidden="true"></div>
+    <img src="images/website_layout.png" alt="Iteration — Muskaan Jain's design portfolio landing page, a scrapbook collage of creative objects, an about-me section and a stack of five project folders." />
+
+    <!-- logo: brush paints the wordmark on hover -->
+    <div class="logo-hotspot" id="logo-hotspot" aria-hidden="true">
+      <div class="logo-mask"></div>
+      <img class="logo-faded" src="images/logo_crop.png" alt="" />
+      <img class="logo-vivid" src="images/logo_crop.png" alt="" />
+      <img class="brush-cursor" src="images/brush-icon.svg" alt="" />
+    </div>
+
+    <!-- top nav -->
+    <a class="hotspot nav-hotspot" id="nav-about" data-scrollto="#about-anchor" tabindex="0" role="button" aria-label="Go to About section">
+      <span class="hotspot-hint"></span>
+    </a>
+    <a class="hotspot nav-hotspot" id="nav-projects" data-scrollto="#projects-anchor" tabindex="0" role="button" aria-label="Go to Projects section">
+      <span class="hotspot-hint"></span>
+    </a>
+    <a class="hotspot nav-hotspot" id="nav-contact" data-scrollto="#contact-anchor" tabindex="0" role="button" aria-label="Go to Contact section">
+      <span class="hotspot-hint"></span>
+    </a>
+
+    <!-- in-page scroll anchors -->
+    <span id="about-anchor" style="position:absolute; top:29.5%; left:0; width:1px; height:1px;"></span>
+    <span id="projects-anchor" style="position:absolute; top:48%; left:0; width:1px; height:1px;"></span>
+    <span id="contact-anchor" style="position:absolute; top:90%; left:0; width:1px; height:1px;"></span>
+
+    <!-- skills pouch -->
+    <div class="hotspot" id="hotspot-skills" data-goto="skills.html" tabindex="0" role="button" aria-label="Open Skills page">
+      <span class="hotspot-hint"></span>
+      <span class="hotspot-label">open the skills pouch →</span>
+    </div>
+
+    <!-- five project folders -->
+    <div class="hotspot" id="hotspot-folder1" data-goto="project-1.html" tabindex="0" role="button" aria-label="Open Project 1, waou">
+      <span class="hotspot-hint"></span>
+      <span class="hotspot-label">waou →</span>
+    </div>
+    <div class="hotspot" id="hotspot-folder2" data-goto="project-2.html" tabindex="0" role="button" aria-label="Open Project 2, Re-Kami">
+      <span class="hotspot-hint"></span>
+      <span class="hotspot-label">Re-Kami →</span>
+    </div>
+    <div class="hotspot" id="hotspot-folder3" data-goto="project-3.html" tabindex="0" role="button" aria-label="Open Project 3, Kitsy First Aid Kits">
+      <span class="hotspot-hint"></span>
+      <span class="hotspot-label">Kitsy →</span>
+    </div>
+    <div class="hotspot" id="hotspot-folder4" data-goto="project-4.html" tabindex="0" role="button" aria-label="Open Project 4, elderly seating research">
+      <span class="hotspot-hint"></span>
+      <span class="hotspot-label">local trains research →</span>
+    </div>
+    <div class="hotspot" id="hotspot-folder5" data-goto="project-5.html" tabindex="0" role="button" aria-label="Open Project 5, Recovery Paradox and Lego Zen">
+      <span class="hotspot-hint"></span>
+      <span class="hotspot-label">Lego Zen →</span>
+    </div>
+  </main>
+
+  <div class="intro-tag" id="intro-tag">psst — try hovering the title, then click the pouch or a folder ✦</div>
+
+  <script src="script.js"></script>
+  <script>
+    // show the little intro tag shortly after load, then let it fade away on first interaction
+    window.addEventListener('DOMContentLoaded', function(){
+      var tag = document.getElementById('intro-tag');
+      setTimeout(function(){ tag.classList.add('show'); }, 200);
+      function dismiss(){
+        tag.classList.remove('show');
+        window.removeEventListener('scroll', dismiss);
+        document.removeEventListener('click', dismiss);
+      }
+      window.addEventListener('scroll', dismiss, { once: true });
+      document.addEventListener('click', dismiss, { once: true });
+      setTimeout(dismiss, 6000);
+    });
+  </script>
+</body>
+</html>
